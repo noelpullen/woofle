@@ -142,8 +142,42 @@ body.kids .card h2{font-weight:600}
 .toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .toggle input{flex:none;width:22px;height:22px}
 body:not(.practice) .practiceOnly, body:not(.practice) #tabs{display:none}
+.icon{position:relative}
+.badge{position:absolute;right:-5px;bottom:-5px;min-width:20px;padding:1px 4px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:.68rem;font-weight:700;line-height:1.3;text-align:center}
+.fit{margin:2px 4px;font-size:.92rem}
+.packline{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);text-align:left}
+.packline.lime{background:var(--ball);border-color:var(--ballEdge);color:#1B2A1F}
+.packline>.paw{flex:none;width:26px;height:26px}
+.packline.stray>.paw{opacity:.3}
+.packline b,.packline span{display:block}
+.packline b{font-weight:700;line-height:1.25}
+.packline span{font-size:.86rem}
+#shareMsg:empty{display:none}
+.peekrow{display:flex;gap:14px;align-items:center;margin-top:8px}
+.peekrow p{margin:0}
+.peekpic{flex:none;width:112px;height:112px;border:2px solid var(--line);border-radius:14px;background:var(--stage);overflow:hidden}
+.peekpic svg{display:block;width:100%;height:100%;overflow:hidden;fill:var(--dog);stroke:var(--dog)}
+.spot .moon{position:absolute;left:4px;top:4px;width:11px;height:11px}
+.tip{margin-top:12px;padding:12px 14px;border:2px solid var(--line);border-radius:14px}
+.tip p{margin:4px 0 0}
+#packM .x{position:sticky;top:0;float:right;z-index:2}
+.packgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;margin:12px 0;padding:0;list-style:none}
+.spot{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1;padding:0;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font-size:.78rem}
+.spot.dogin{background:var(--bg);color:var(--ink);border-color:var(--muted)}
+.spot.lime{background:var(--ball);border-color:var(--ballEdge);color:#1B2A1F}
+.spot.stray{background:var(--bg)}
+.spot.soon{border-style:dashed}
+.spot.today{border-color:var(--ink);color:var(--ink);font-weight:700}
+.spot svg.sil{width:84%;height:74%;fill:currentColor;stroke:currentColor}
+.spot.lime>.paw{position:absolute;right:3px;top:3px;width:12px;height:12px}
+.spot.stray>.paw{position:absolute;width:60%;height:60%;opacity:.18}
+.packdog svg.sil{display:block;width:80%;height:190px;margin:6px auto;fill:var(--dog);stroke:var(--dog)}
+.sheet summary{cursor:pointer;font-weight:600;padding:8px 0}
+.sheet textarea{display:block;width:100%;min-height:74px;margin:10px 0 8px;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;word-break:break-all}
+.sheet summary:focus-visible,.sheet textarea:focus-visible,.sheet a:focus-visible{outline:3px solid var(--ballEdge);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:400px){ h1.logo svg.logo-kids{height:1.9rem} .wordmark{font-size:2rem} .tile{font-size:.7rem;padding:3px 5px} .tile b{font-size:.78rem} }
+@media (max-width:345px){ .icons{gap:4px} .icon{width:38px;height:38px} h1.logo svg.logo-kids{height:1.55rem} }
 @media (prefers-reduced-motion:reduce){ .stage svg{transition:none} .stage.won svg{transform:none} }
 </style>
 </head>
@@ -153,6 +187,7 @@ body:not(.practice) .practiceOnly, body:not(.practice) #tabs{display:none}
     <div><h1 class="logo"><span class="sr">Woofle</span><span class="wordmark" aria-hidden="true">W<span class="po"><svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="9.2" cy="6" rx="2.3" ry="3.4"/><ellipse cx="14.8" cy="6" rx="2.3" ry="3.4"/><ellipse cx="5" cy="11.2" rx="2.1" ry="3.1" transform="rotate(-12 5 11.2)"/><ellipse cx="19" cy="11.2" rx="2.1" ry="3.1" transform="rotate(12 19 11.2)"/><path d="M12 11.5c2.4 0 3.5 1.7 4.6 3.3 1 1.4 2.4 2.1 2.4 3.9 0 1.8-1.4 2.6-2.8 2.4-1.5-.2-2.4-.8-4.2-.8s-2.7.6-4.2.8C6.4 21.3 5 20.5 5 18.7c0-1.8 1.4-2.5 2.4-3.9 1.1-1.6 2.2-3.3 4.6-3.3z"/></g></svg></span><span class="po"><svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="9.2" cy="6" rx="2.3" ry="3.4"/><ellipse cx="14.8" cy="6" rx="2.3" ry="3.4"/><ellipse cx="5" cy="11.2" rx="2.1" ry="3.1" transform="rotate(-12 5 11.2)"/><ellipse cx="19" cy="11.2" rx="2.1" ry="3.1" transform="rotate(12 19 11.2)"/><path d="M12 11.5c2.4 0 3.5 1.7 4.6 3.3 1 1.4 2.4 2.1 2.4 3.9 0 1.8-1.4 2.6-2.8 2.4-1.5-.2-2.4-.8-4.2-.8s-2.7.6-4.2.8C6.4 21.3 5 20.5 5 18.7c0-1.8 1.4-2.5 2.4-3.9 1.1-1.6 2.2-3.3 4.6-3.3z"/></g></svg></span>fle</span><svg class="logo-kids" viewBox="-60 -805 4005 901" aria-hidden="true"><path fill="currentColor" d="M1049 -705 876 0H635L538 -432L439 0H198L27 -705H239L321 -223L432 -705H647L755 -227L837 -705Z"/><path fill="currentColor" stroke="currentColor" stroke-width="14" stroke-linejoin="round" transform="translate(1109.3,-684.4) scale(1.6884) translate(-91,-99)" d="M224.5,100.1 L226.8,100.1 L229.1,100.3 L231.5,100.8 L233.8,101.5 L236.1,102.4 L238.5,103.6 L240.8,105.0 L243.1,106.6 L245.4,108.4 L247.7,110.4 L249.9,112.7 L252.2,115.1 L254.4,117.7 L256.5,120.6 L258.6,123.6 L260.7,126.7 L262.7,130.0 L264.7,133.5 L266.5,137.1 L268.3,140.9 L270.1,144.8 L271.7,148.7 L273.3,152.8 L274.7,157.0 L276.0,161.2 L277.3,165.6 L278.4,169.9 L279.4,174.4 L280.2,178.8 L280.9,183.3 L281.5,187.8 L281.9,192.2 L282.2,196.7 L282.3,201.1 L282.3,205.5 L282.1,209.8 L281.7,214.1 L281.2,218.3 L280.5,222.4 L279.6,226.4 L278.6,230.3 L277.4,234.1 L276.0,237.7 L274.5,241.2 L272.8,244.6 L271.0,247.8 L269.0,250.8 L266.9,253.7 L264.6,256.4 L262.2,258.8 L259.7,261.1 L257.1,263.2 L254.4,265.1 L251.6,266.7 L248.7,268.1 L245.8,269.4 L242.8,270.3 L239.7,271.1 L236.6,271.6 L233.5,271.9 L230.4,271.9 L227.2,271.7 L224.1,271.3 L221.0,270.7 L218.0,269.8 L214.9,268.6 L212.0,267.3 L209.1,265.7 L206.3,263.9 L203.6,261.9 L200.9,259.7 L198.4,257.3 L196.0,254.7 L193.7,251.8 L191.6,248.9 L189.5,245.7 L187.7,242.4 L185.9,238.9 L184.3,235.2 L182.9,231.5 L181.6,227.6 L180.5,223.6 L179.5,219.5 L178.7,215.2 L178.1,211.0 L177.6,206.6 L177.2,202.2 L177.0,197.7 L177.0,193.2 L177.1,188.7 L177.3,184.2 L177.7,179.7 L178.2,175.2 L178.9,170.7 L179.6,166.3 L180.5,161.9 L181.5,157.6 L182.6,153.4 L183.8,149.3 L185.2,145.2 L186.6,141.3 L188.0,137.5 L189.6,133.9 L191.3,130.4 L193.0,127.0 L194.8,123.8 L196.6,120.8 L198.5,117.9 L200.5,115.3 L202.5,112.8 L204.6,110.5 L206.7,108.5 L208.8,106.7 L211.0,105.0 L213.2,103.6 L215.4,102.5 L217.6,101.5 L219.9,100.8 L222.2,100.4 ZM366.5,100.1 L368.8,100.4 L371.1,100.8 L373.4,101.5 L375.6,102.5 L377.8,103.6 L380.0,105.0 L382.2,106.7 L384.3,108.5 L386.4,110.5 L388.5,112.8 L390.5,115.3 L392.5,117.9 L394.4,120.8 L396.2,123.8 L398.0,127.0 L399.7,130.4 L401.4,133.9 L403.0,137.5 L404.4,141.3 L405.8,145.2 L407.2,149.3 L408.4,153.4 L409.5,157.6 L410.5,161.9 L411.4,166.3 L412.1,170.7 L412.8,175.2 L413.3,179.7 L413.7,184.2 L413.9,188.7 L414.0,193.2 L414.0,197.7 L413.8,202.2 L413.4,206.6 L412.9,211.0 L412.3,215.2 L411.5,219.5 L410.5,223.6 L409.4,227.6 L408.1,231.5 L406.7,235.2 L405.1,238.9 L403.3,242.4 L401.5,245.7 L399.4,248.9 L397.3,251.8 L395.0,254.7 L392.6,257.3 L390.1,259.7 L387.4,261.9 L384.7,263.9 L381.9,265.7 L379.0,267.3 L376.1,268.6 L373.0,269.8 L370.0,270.7 L366.9,271.3 L363.8,271.7 L360.6,271.9 L357.5,271.9 L354.4,271.6 L351.3,271.1 L348.2,270.3 L345.2,269.4 L342.3,268.1 L339.4,266.7 L336.6,265.1 L333.9,263.2 L331.3,261.1 L328.8,258.8 L326.4,256.4 L324.1,253.7 L322.0,250.8 L320.0,247.8 L318.2,244.6 L316.5,241.2 L315.0,237.7 L313.6,234.1 L312.4,230.3 L311.4,226.4 L310.5,222.4 L309.8,218.3 L309.3,214.1 L308.9,209.8 L308.7,205.5 L308.7,201.1 L308.8,196.7 L309.1,192.2 L309.5,187.8 L310.1,183.3 L310.8,178.8 L311.6,174.4 L312.6,169.9 L313.7,165.6 L315.0,161.2 L316.3,157.0 L317.7,152.8 L319.3,148.7 L320.9,144.8 L322.7,140.9 L324.5,137.1 L326.3,133.5 L328.3,130.0 L330.3,126.7 L332.4,123.6 L334.5,120.6 L336.6,117.7 L338.8,115.1 L341.1,112.7 L343.3,110.4 L345.6,108.4 L347.9,106.6 L350.2,105.0 L352.5,103.6 L354.9,102.4 L357.2,101.5 L359.5,100.8 L361.9,100.3 L364.2,100.1 ZM124.9,238.5 L127.0,238.2 L129.0,238.1 L131.1,238.2 L133.3,238.6 L135.4,239.2 L137.6,239.9 L139.8,240.9 L142.1,242.1 L144.3,243.5 L146.6,245.0 L148.9,246.8 L151.1,248.7 L153.4,250.9 L155.6,253.2 L157.9,255.6 L160.1,258.2 L162.3,261.0 L164.4,263.9 L166.6,267.0 L168.6,270.2 L170.7,273.5 L172.6,276.9 L174.5,280.5 L176.3,284.1 L178.0,287.8 L179.7,291.6 L181.2,295.4 L182.6,299.3 L184.0,303.2 L185.2,307.2 L186.2,311.2 L187.2,315.2 L188.0,319.3 L188.7,323.3 L189.2,327.3 L189.6,331.2 L189.8,335.2 L189.9,339.0 L189.8,342.9 L189.6,346.6 L189.2,350.3 L188.6,353.9 L187.9,357.3 L187.0,360.7 L186.0,364.0 L184.8,367.1 L183.4,370.1 L182.0,373.0 L180.3,375.7 L178.6,378.2 L176.7,380.6 L174.7,382.8 L172.5,384.8 L170.3,386.7 L167.9,388.3 L165.5,389.8 L163.0,391.0 L160.4,392.1 L157.8,392.9 L155.1,393.5 L152.3,394.0 L149.6,394.2 L146.8,394.2 L144.0,393.9 L141.2,393.5 L138.4,392.9 L135.6,392.0 L132.9,390.9 L130.2,389.6 L127.5,388.1 L125.0,386.4 L122.4,384.5 L120.0,382.4 L117.6,380.2 L115.3,377.7 L113.2,375.1 L111.1,372.3 L109.1,369.3 L107.2,366.2 L105.5,362.9 L103.9,359.6 L102.4,356.0 L101.0,352.4 L99.7,348.7 L98.6,344.9 L97.6,341.0 L96.7,337.0 L96.0,333.0 L95.3,328.9 L94.8,324.8 L94.5,320.6 L94.2,316.5 L94.1,312.3 L94.1,308.2 L94.2,304.1 L94.4,300.0 L94.7,296.0 L95.1,292.0 L95.7,288.1 L96.3,284.3 L97.0,280.5 L97.8,276.9 L98.7,273.4 L99.7,270.0 L100.8,266.7 L102.0,263.6 L103.2,260.6 L104.5,257.8 L105.9,255.1 L107.3,252.7 L108.8,250.4 L110.4,248.2 L112.0,246.3 L113.7,244.6 L115.4,243.0 L117.2,241.7 L119.1,240.6 L121.0,239.7 L122.9,238.9 ZM468.1,238.5 L470.1,238.9 L472.0,239.7 L473.9,240.6 L475.8,241.7 L477.6,243.0 L479.3,244.6 L481.0,246.3 L482.6,248.2 L484.2,250.4 L485.7,252.7 L487.1,255.1 L488.5,257.8 L489.8,260.6 L491.0,263.6 L492.2,266.7 L493.3,270.0 L494.3,273.4 L495.2,276.9 L496.0,280.5 L496.7,284.3 L497.3,288.1 L497.9,292.0 L498.3,296.0 L498.6,300.0 L498.8,304.1 L498.9,308.2 L498.9,312.3 L498.8,316.5 L498.5,320.6 L498.2,324.8 L497.7,328.9 L497.0,333.0 L496.3,337.0 L495.4,341.0 L494.4,344.9 L493.3,348.7 L492.0,352.4 L490.6,356.0 L489.1,359.6 L487.5,362.9 L485.8,366.2 L483.9,369.3 L481.9,372.3 L479.8,375.1 L477.7,377.7 L475.4,380.2 L473.0,382.4 L470.6,384.5 L468.0,386.4 L465.5,388.1 L462.8,389.6 L460.1,390.9 L457.4,392.0 L454.6,392.9 L451.8,393.5 L449.0,393.9 L446.2,394.2 L443.4,394.2 L440.7,394.0 L437.9,393.5 L435.2,392.9 L432.6,392.1 L430.0,391.0 L427.5,389.8 L425.1,388.3 L422.7,386.7 L420.5,384.8 L418.3,382.8 L416.3,380.6 L414.4,378.2 L412.7,375.7 L411.0,373.0 L409.6,370.1 L408.2,367.1 L407.0,364.0 L406.0,360.7 L405.1,357.3 L404.4,353.9 L403.8,350.3 L403.4,346.6 L403.2,342.9 L403.1,339.0 L403.2,335.2 L403.4,331.2 L403.8,327.3 L404.3,323.3 L405.0,319.3 L405.8,315.2 L406.8,311.2 L407.8,307.2 L409.0,303.2 L410.4,299.3 L411.8,295.4 L413.3,291.6 L415.0,287.8 L416.7,284.1 L418.5,280.5 L420.4,276.9 L422.3,273.5 L424.4,270.2 L426.4,267.0 L428.6,263.9 L430.7,261.0 L432.9,258.2 L435.1,255.6 L437.4,253.2 L439.6,250.9 L441.9,248.7 L444.1,246.8 L446.4,245.0 L448.7,243.5 L450.9,242.1 L453.2,240.9 L455.4,239.9 L457.6,239.2 L459.7,238.6 L461.9,238.2 L464.0,238.1 L466.0,238.2 ZM296,316 C340,316 362,350 382,380 C400,407 437,420 437,458 C437,492 410,506 380,501 C350,496 330,489 296,489 C262,489 242,496 212,501 C182,506 156,492 156,458 C156,420 192,407 210,380 C230,350 252,316 296,316 Z"/><path fill="currentColor" stroke="currentColor" stroke-width="14" stroke-linejoin="round" transform="translate(1877.4,-684.4) scale(1.6884) translate(-91,-99)" d="M224.5,100.1 L226.8,100.1 L229.1,100.3 L231.5,100.8 L233.8,101.5 L236.1,102.4 L238.5,103.6 L240.8,105.0 L243.1,106.6 L245.4,108.4 L247.7,110.4 L249.9,112.7 L252.2,115.1 L254.4,117.7 L256.5,120.6 L258.6,123.6 L260.7,126.7 L262.7,130.0 L264.7,133.5 L266.5,137.1 L268.3,140.9 L270.1,144.8 L271.7,148.7 L273.3,152.8 L274.7,157.0 L276.0,161.2 L277.3,165.6 L278.4,169.9 L279.4,174.4 L280.2,178.8 L280.9,183.3 L281.5,187.8 L281.9,192.2 L282.2,196.7 L282.3,201.1 L282.3,205.5 L282.1,209.8 L281.7,214.1 L281.2,218.3 L280.5,222.4 L279.6,226.4 L278.6,230.3 L277.4,234.1 L276.0,237.7 L274.5,241.2 L272.8,244.6 L271.0,247.8 L269.0,250.8 L266.9,253.7 L264.6,256.4 L262.2,258.8 L259.7,261.1 L257.1,263.2 L254.4,265.1 L251.6,266.7 L248.7,268.1 L245.8,269.4 L242.8,270.3 L239.7,271.1 L236.6,271.6 L233.5,271.9 L230.4,271.9 L227.2,271.7 L224.1,271.3 L221.0,270.7 L218.0,269.8 L214.9,268.6 L212.0,267.3 L209.1,265.7 L206.3,263.9 L203.6,261.9 L200.9,259.7 L198.4,257.3 L196.0,254.7 L193.7,251.8 L191.6,248.9 L189.5,245.7 L187.7,242.4 L185.9,238.9 L184.3,235.2 L182.9,231.5 L181.6,227.6 L180.5,223.6 L179.5,219.5 L178.7,215.2 L178.1,211.0 L177.6,206.6 L177.2,202.2 L177.0,197.7 L177.0,193.2 L177.1,188.7 L177.3,184.2 L177.7,179.7 L178.2,175.2 L178.9,170.7 L179.6,166.3 L180.5,161.9 L181.5,157.6 L182.6,153.4 L183.8,149.3 L185.2,145.2 L186.6,141.3 L188.0,137.5 L189.6,133.9 L191.3,130.4 L193.0,127.0 L194.8,123.8 L196.6,120.8 L198.5,117.9 L200.5,115.3 L202.5,112.8 L204.6,110.5 L206.7,108.5 L208.8,106.7 L211.0,105.0 L213.2,103.6 L215.4,102.5 L217.6,101.5 L219.9,100.8 L222.2,100.4 ZM366.5,100.1 L368.8,100.4 L371.1,100.8 L373.4,101.5 L375.6,102.5 L377.8,103.6 L380.0,105.0 L382.2,106.7 L384.3,108.5 L386.4,110.5 L388.5,112.8 L390.5,115.3 L392.5,117.9 L394.4,120.8 L396.2,123.8 L398.0,127.0 L399.7,130.4 L401.4,133.9 L403.0,137.5 L404.4,141.3 L405.8,145.2 L407.2,149.3 L408.4,153.4 L409.5,157.6 L410.5,161.9 L411.4,166.3 L412.1,170.7 L412.8,175.2 L413.3,179.7 L413.7,184.2 L413.9,188.7 L414.0,193.2 L414.0,197.7 L413.8,202.2 L413.4,206.6 L412.9,211.0 L412.3,215.2 L411.5,219.5 L410.5,223.6 L409.4,227.6 L408.1,231.5 L406.7,235.2 L405.1,238.9 L403.3,242.4 L401.5,245.7 L399.4,248.9 L397.3,251.8 L395.0,254.7 L392.6,257.3 L390.1,259.7 L387.4,261.9 L384.7,263.9 L381.9,265.7 L379.0,267.3 L376.1,268.6 L373.0,269.8 L370.0,270.7 L366.9,271.3 L363.8,271.7 L360.6,271.9 L357.5,271.9 L354.4,271.6 L351.3,271.1 L348.2,270.3 L345.2,269.4 L342.3,268.1 L339.4,266.7 L336.6,265.1 L333.9,263.2 L331.3,261.1 L328.8,258.8 L326.4,256.4 L324.1,253.7 L322.0,250.8 L320.0,247.8 L318.2,244.6 L316.5,241.2 L315.0,237.7 L313.6,234.1 L312.4,230.3 L311.4,226.4 L310.5,222.4 L309.8,218.3 L309.3,214.1 L308.9,209.8 L308.7,205.5 L308.7,201.1 L308.8,196.7 L309.1,192.2 L309.5,187.8 L310.1,183.3 L310.8,178.8 L311.6,174.4 L312.6,169.9 L313.7,165.6 L315.0,161.2 L316.3,157.0 L317.7,152.8 L319.3,148.7 L320.9,144.8 L322.7,140.9 L324.5,137.1 L326.3,133.5 L328.3,130.0 L330.3,126.7 L332.4,123.6 L334.5,120.6 L336.6,117.7 L338.8,115.1 L341.1,112.7 L343.3,110.4 L345.6,108.4 L347.9,106.6 L350.2,105.0 L352.5,103.6 L354.9,102.4 L357.2,101.5 L359.5,100.8 L361.9,100.3 L364.2,100.1 ZM124.9,238.5 L127.0,238.2 L129.0,238.1 L131.1,238.2 L133.3,238.6 L135.4,239.2 L137.6,239.9 L139.8,240.9 L142.1,242.1 L144.3,243.5 L146.6,245.0 L148.9,246.8 L151.1,248.7 L153.4,250.9 L155.6,253.2 L157.9,255.6 L160.1,258.2 L162.3,261.0 L164.4,263.9 L166.6,267.0 L168.6,270.2 L170.7,273.5 L172.6,276.9 L174.5,280.5 L176.3,284.1 L178.0,287.8 L179.7,291.6 L181.2,295.4 L182.6,299.3 L184.0,303.2 L185.2,307.2 L186.2,311.2 L187.2,315.2 L188.0,319.3 L188.7,323.3 L189.2,327.3 L189.6,331.2 L189.8,335.2 L189.9,339.0 L189.8,342.9 L189.6,346.6 L189.2,350.3 L188.6,353.9 L187.9,357.3 L187.0,360.7 L186.0,364.0 L184.8,367.1 L183.4,370.1 L182.0,373.0 L180.3,375.7 L178.6,378.2 L176.7,380.6 L174.7,382.8 L172.5,384.8 L170.3,386.7 L167.9,388.3 L165.5,389.8 L163.0,391.0 L160.4,392.1 L157.8,392.9 L155.1,393.5 L152.3,394.0 L149.6,394.2 L146.8,394.2 L144.0,393.9 L141.2,393.5 L138.4,392.9 L135.6,392.0 L132.9,390.9 L130.2,389.6 L127.5,388.1 L125.0,386.4 L122.4,384.5 L120.0,382.4 L117.6,380.2 L115.3,377.7 L113.2,375.1 L111.1,372.3 L109.1,369.3 L107.2,366.2 L105.5,362.9 L103.9,359.6 L102.4,356.0 L101.0,352.4 L99.7,348.7 L98.6,344.9 L97.6,341.0 L96.7,337.0 L96.0,333.0 L95.3,328.9 L94.8,324.8 L94.5,320.6 L94.2,316.5 L94.1,312.3 L94.1,308.2 L94.2,304.1 L94.4,300.0 L94.7,296.0 L95.1,292.0 L95.7,288.1 L96.3,284.3 L97.0,280.5 L97.8,276.9 L98.7,273.4 L99.7,270.0 L100.8,266.7 L102.0,263.6 L103.2,260.6 L104.5,257.8 L105.9,255.1 L107.3,252.7 L108.8,250.4 L110.4,248.2 L112.0,246.3 L113.7,244.6 L115.4,243.0 L117.2,241.7 L119.1,240.6 L121.0,239.7 L122.9,238.9 ZM468.1,238.5 L470.1,238.9 L472.0,239.7 L473.9,240.6 L475.8,241.7 L477.6,243.0 L479.3,244.6 L481.0,246.3 L482.6,248.2 L484.2,250.4 L485.7,252.7 L487.1,255.1 L488.5,257.8 L489.8,260.6 L491.0,263.6 L492.2,266.7 L493.3,270.0 L494.3,273.4 L495.2,276.9 L496.0,280.5 L496.7,284.3 L497.3,288.1 L497.9,292.0 L498.3,296.0 L498.6,300.0 L498.8,304.1 L498.9,308.2 L498.9,312.3 L498.8,316.5 L498.5,320.6 L498.2,324.8 L497.7,328.9 L497.0,333.0 L496.3,337.0 L495.4,341.0 L494.4,344.9 L493.3,348.7 L492.0,352.4 L490.6,356.0 L489.1,359.6 L487.5,362.9 L485.8,366.2 L483.9,369.3 L481.9,372.3 L479.8,375.1 L477.7,377.7 L475.4,380.2 L473.0,382.4 L470.6,384.5 L468.0,386.4 L465.5,388.1 L462.8,389.6 L460.1,390.9 L457.4,392.0 L454.6,392.9 L451.8,393.5 L449.0,393.9 L446.2,394.2 L443.4,394.2 L440.7,394.0 L437.9,393.5 L435.2,392.9 L432.6,392.1 L430.0,391.0 L427.5,389.8 L425.1,388.3 L422.7,386.7 L420.5,384.8 L418.3,382.8 L416.3,380.6 L414.4,378.2 L412.7,375.7 L411.0,373.0 L409.6,370.1 L408.2,367.1 L407.0,364.0 L406.0,360.7 L405.1,357.3 L404.4,353.9 L403.8,350.3 L403.4,346.6 L403.2,342.9 L403.1,339.0 L403.2,335.2 L403.4,331.2 L403.8,327.3 L404.3,323.3 L405.0,319.3 L405.8,315.2 L406.8,311.2 L407.8,307.2 L409.0,303.2 L410.4,299.3 L411.8,295.4 L413.3,291.6 L415.0,287.8 L416.7,284.1 L418.5,280.5 L420.4,276.9 L422.3,273.5 L424.4,270.2 L426.4,267.0 L428.6,263.9 L430.7,261.0 L432.9,258.2 L435.1,255.6 L437.4,253.2 L439.6,250.9 L441.9,248.7 L444.1,246.8 L446.4,245.0 L448.7,243.5 L450.9,242.1 L453.2,240.9 L455.4,239.9 L457.6,239.2 L459.7,238.6 L461.9,238.2 L464.0,238.1 L466.0,238.2 ZM296,316 C340,316 362,350 382,380 C400,407 437,420 437,458 C437,492 410,506 380,501 C350,496 330,489 296,489 C262,489 242,496 212,501 C182,506 156,492 156,458 C156,420 192,407 210,380 C230,350 252,316 296,316 Z"/><path fill="currentColor" d="M2965.3599999999997 -398H2877.3599999999997V0H2680.3599999999997V-398H2619.3599999999997V-561H2680.3599999999997V-566Q2680.3599999999997 -674 2743.8599999999997 -731.5Q2807.3599999999997 -789 2926.3599999999997 -789Q2950.3599999999997 -789 2963.3599999999997 -788V-621Q2955.3599999999997 -622 2941.3599999999997 -622Q2909.3599999999997 -622 2894.3599999999997 -607.5Q2879.3599999999997 -593 2877.3599999999997 -561H2965.3599999999997Z"/><path fill="currentColor" d="M3225.3599999999997 -740V0H3029.3599999999997V-740Z"/><path fill="currentColor" d="M3864.3599999999997 -241H3493.3599999999997Q3496.3599999999997 -195 3518.8599999999997 -172.5Q3541.3599999999997 -150 3576.3599999999997 -150Q3625.3599999999997 -150 3646.3599999999997 -194H3855.3599999999997Q3842.3599999999997 -136 3804.8599999999997 -90.5Q3767.3599999999997 -45 3710.3599999999997 -19.0Q3653.3599999999997 7 3584.3599999999997 7Q3501.3599999999997 7 3436.8599999999997 -28.0Q3372.3599999999997 -63 3335.8599999999997 -128.0Q3299.3599999999997 -193 3299.3599999999997 -281Q3299.3599999999997 -369 3335.3599999999997 -433.5Q3371.3599999999997 -498 3435.8599999999997 -533.0Q3500.3599999999997 -568 3584.3599999999997 -568Q3667.3599999999997 -568 3731.3599999999997 -534.0Q3795.3599999999997 -500 3831.3599999999997 -436.5Q3867.3599999999997 -373 3867.3599999999997 -287Q3867.3599999999997 -264 3864.3599999999997 -241ZM3667.3599999999997 -336Q3667.3599999999997 -372 3643.3599999999997 -392.5Q3619.3599999999997 -413 3583.3599999999997 -413Q3547.3599999999997 -413 3524.3599999999997 -393.5Q3501.3599999999997 -374 3494.3599999999997 -336Z"/></svg></h1><p class="tag">Trivia for people who love dogs.</p></div>
     <div class="icons">
       <button class="icon" id="helpBtn" aria-label="How to play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm-.1 4.3c-2.3 0-3.9 1.3-4.1 3.4h2.4c.1-.8.7-1.3 1.6-1.3 1 0 1.6.6 1.6 1.4 0 .7-.3 1.1-1.3 1.7-1.1.7-1.6 1.4-1.5 2.7v.6h2.3v-.5c0-.8.3-1.1 1.3-1.7 1.1-.7 1.8-1.6 1.8-2.9 0-2-1.7-3.4-4.1-3.4Zm-.2 10.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Z"/></svg></button>
+      <button class="icon" id="packBtn" aria-label="My Pack"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="9.2" cy="6" rx="2.3" ry="3.4"/><ellipse cx="14.8" cy="6" rx="2.3" ry="3.4"/><ellipse cx="5" cy="11.2" rx="2.1" ry="3.1" transform="rotate(-12 5 11.2)"/><ellipse cx="19" cy="11.2" rx="2.1" ry="3.1" transform="rotate(12 19 11.2)"/><path d="M12 11.5c2.4 0 3.5 1.7 4.6 3.3 1 1.4 2.4 2.1 2.4 3.9 0 1.8-1.4 2.6-2.8 2.4-1.5-.2-2.4-.8-4.2-.8s-2.7.6-4.2.8C6.4 21.3 5 20.5 5 18.7c0-1.8 1.4-2.5 2.4-3.9 1.1-1.6 2.2-3.3 4.6-3.3z"/></g></svg><span class="badge" id="packBadge" hidden></span></button>
       <button class="icon" id="statsBtn" aria-label="Statistics"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="3" y="12" width="4.6" height="9" rx="1.2"/><rect x="9.7" y="3" width="4.6" height="18" rx="1.2"/><rect x="16.4" y="8" width="4.6" height="13" rx="1.2"/></g></svg></button>
       <button class="icon" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="M20.94,9.81 L23.35,10.17 L23.35,13.83 L20.94,14.19 L19.87,16.77 L21.32,18.73 L18.73,21.32 L16.77,19.87 L14.19,20.94 L13.83,23.35 L10.17,23.35 L9.81,20.94 L7.23,19.87 L5.27,21.32 L2.68,18.73 L4.13,16.77 L3.06,14.19 L0.65,13.83 L0.65,10.17 L3.06,9.81 L4.13,7.23 L2.68,5.27 L5.27,2.68 L7.23,4.13 L9.81,3.06 L10.17,0.65 L13.83,0.65 L14.19,3.06 L16.77,4.13 L18.73,2.68 L21.32,5.27 L19.87,7.23 Z M12,8.6 A3.4,3.4 0 1 0 12.01,8.6 Z"/></svg></button>
     </div>
@@ -161,11 +196,12 @@ body:not(.practice) .practiceOnly, body:not(.practice) #tabs{display:none}
     <button role="tab" id="tabDaily" aria-selected="true">Daily</button>
     <button role="tab" id="tabPractice" aria-selected="false">Practice</button>
   </div>
-  <div class="stage" id="stage">
+  <div class="stage" id="stage" tabindex="-1">
     <div class="review" id="review" hidden><button class="chip" id="prev">◀ Prev</button><span class="chip" id="revCount"></span><button class="chip" id="next">Next ▶</button></div>
     <svg id="dog" role="img" aria-label="Mystery dog silhouette"></svg>
   </div>
   <section id="guessArea">
+    <div id="hunchSlot"></div>
     <div class="guessbox">
       <label class="sr" for="guess">Your guess</label>
       <input id="guess" autocomplete="off" placeholder="Type a breed…" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list">
@@ -191,6 +227,8 @@ body:not(.practice) .practiceOnly, body:not(.practice) #tabs{display:none}
     <li><b>Origin</b>: the distance and direction from your breed's homeland to the mystery breed's. A dashed tile means within 1,000 km; dark means the same place.</li>
   </ul>
   <p>A hint unlocks after 3 misses. Then answer 3 trivia questions about the breed.</p>
+  <p>Every Daily dog you name joins <b>My Pack</b>. There are <span class="packTotal"></span> to find.</p>
+  <p>When you finish, you get a peek at tomorrow's dog. Lock in a hunch and see the next day if you were right.</p>
   <p class="small">A new Daily dog arrives every day at midnight.<span class="practiceOnly"> Practice mode has unlimited dogs.</span></p>
 </div></div>
 <div class="modal" id="statsM" hidden><div class="sheet" role="dialog" aria-label="Statistics">
@@ -201,12 +239,30 @@ body:not(.practice) .practiceOnly, body:not(.practice) #tabs{display:none}
   <div class="dist" id="dist"></div>
   <p class="small" id="triviaStat"></p>
 </div></div>
+<div class="modal" id="packM" hidden><div class="sheet" role="dialog" aria-label="My Pack">
+  <button class="chip x" data-close aria-label="Close">✕</button>
+  <div id="packList">
+    <h2 id="packTitle" tabindex="-1">My Pack</h2>
+    <p style="margin:0" id="packCount"></p>
+    <p class="small" style="margin:4px 0 0">Lime with a paw: you got all 3 trivia questions right. Faded paw: a stray you missed or that got away. Strays come round again after Daily #<span class="packTotal"></span>.<span id="moonKey" hidden> Moon: you called it the day before.</span></p>
+    <ul class="packgrid" id="packGrid"></ul>
+    <details id="packMove"><summary>Move your pack to another device</summary>
+      <p class="small" style="margin:0 0 8px">Your pack is saved only in this browser. Copy your code, then open My Pack in the new place and paste it into this same box. Your streak, stats and hunch come too. If you've played in both places, the one with more days played keeps its stats.</p>
+      <button class="btn" id="packCopy">Copy my pack code</button>
+      <label class="sr" for="packCode">Pack code</label>
+      <textarea id="packCode" placeholder="Paste a pack code…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      <button class="btn alt" id="packAdd">Add this pack</button>
+      <p class="small" id="packMsg" role="status"></p>
+    </details>
+  </div>
+  <div class="packdog" id="packDog" hidden></div>
+</div></div>
 <div class="modal" id="setM" hidden><div class="sheet" role="dialog" aria-label="Settings">
   <button class="chip x" data-close>✕</button>
   <h2>Settings</h2>
   <label class="toggle"><span><b>Kids trivia</b><br><span class="small">Easier questions written for ages 8–11</span></span><input type="checkbox" id="optKids"></label>
   <div class="toggle" id="installRow" hidden><span><b>Install Woofle</b><br><span class="small">Add it to your home screen and play offline</span></span><button class="btn" id="installBtn">Install</button></div>
-  <div class="toggle" id="iosRow" hidden><span><b>Add to your home screen</b><br><span class="small">In Safari, tap Share, then “Add to Home Screen.”</span></span></div>
+  <div class="toggle" id="iosRow" hidden><span><b>Add to your home screen</b><br><span class="small">In Safari, tap Share, then “Add to Home Screen.” It starts with an empty pack, so copy your code from My Pack first.</span></span></div>
   <label class="toggle practiceOnly"><span><b>Include mixes &amp; non-AKC breeds</b><br><span class="small">Practice mode only (Daily always uses every breed)</span></span><input type="checkbox" id="optMixes" checked></label>
 </div></div>
 
@@ -242,7 +298,9 @@ applyKids();
 // ---------- dates & daily puzzle ----------
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const dayIndex = d => { const [y,m,dd]=LAUNCH.split("-").map(Number); return Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate()) - new Date(y,m-1,dd))/86400000); };
-function todayPuzzle(){ const now=new Date(); const i=Math.max(0,dayIndex(now)); return {num:i+1, key:ymd(now), dog:BYNAME[DATA.order[i % DATA.order.length]]}; }
+function puzzleOn(d){ const i=Math.max(0,dayIndex(d)); return {num:i+1, key:ymd(d), dog:BYNAME[DATA.order[i % DATA.order.length]]}; }
+const todayPuzzle = () => puzzleOn(new Date());
+function tomorrowPuzzle(){ const n=new Date(); return puzzleOn(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)); }
 
 // ---------- geo ----------
 const rad = x => x*Math.PI/180;
@@ -252,8 +310,12 @@ function arrow(a,b){ const [la1,lo1]=PLACES[a].map(rad),[la2,lo2]=PLACES[b].map(
   const y=Math.sin(lo2-lo1)*Math.cos(la2), x=Math.cos(la1)*Math.sin(la2)-Math.sin(la1)*Math.cos(la2)*Math.cos(lo2-lo1);
   const br=(Math.atan2(y,x)*180/Math.PI+360)%360; return ["⬆️","↗️","➡️","↘️","⬇️","↙️","⬅️","↖️"][Math.round(br/45)%8]; }
 
+const standalone = matchMedia("(display-mode: standalone)").matches || !!navigator.standalone;
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints>1); // iPads report themselves as Macs
+let installEvt=null;
+
 // ---------- state ----------
-let gaveUp=false, mode="daily", puzzle=null, dog=null, guesses=[], done=false, bonusResults=[], stage="guess", picked=null, activeIdx=-1, queue=[];
+let gaveUp=false, mode="daily", puzzle=null, dog=null, guesses=[], done=false, bonusResults=[], stage="guess", called=false, hunchMiss=null, queue=[];
 
 function setMode(m){
   if(m==="practice" && !PRACTICE) m="daily";
@@ -263,22 +325,26 @@ function setMode(m){
 function startDaily(){
   puzzle=todayPuzzle(); const saved=store.get("day:"+puzzle.key,null);
   loadDog(puzzle.dog);
-  if(saved && saved.dog===dog.name){ guesses=saved.guesses.map(n=>BYNAME[n]).filter(Boolean); bonusResults=saved.bonus||[]; stage=saved.stage||"guess"; gaveUp=!!saved.gaveUp; }
+  if(saved && saved.dog===dog.name){ guesses=saved.guesses.map(n=>BYNAME[n]).filter(Boolean); bonusResults=saved.bonus||[]; stage=saved.stage||"guess"; gaveUp=!!saved.gaveUp; called=!!saved.called; }
+  // Yesterday's hunch: right means the dog is already named; wrong costs nothing.
+  const h=getHunch(puzzle.key);
+  if(h && h!==dog) hunchMiss=h;
+  else if(h && !saved){ guesses=[dog]; called=true; stage="bonus-start"; recordResult(true); saveDaily(); }
   restoreView();
 }
-function saveDaily(){ if(mode!=="daily") return; store.set("day:"+puzzle.key,{dog:dog.name,guesses:guesses.map(g=>g.name),bonus:bonusResults,stage,gaveUp}); }
+function saveDaily(){ if(mode!=="daily") return; store.set("day:"+puzzle.key,{dog:dog.name,guesses:guesses.map(g=>g.name),bonus:bonusResults,stage,gaveUp,...(called&&{called})}); syncPack(); }
 function practicePool(){ return BREEDS.filter(d=>opts.mixes || d.akc); }
 function nextPractice(){
   if(!queue.length){ queue=practicePool().slice(); for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]];} }
   loadDog(queue.shift()); restoreView();
 }
 function loadDog(d){
-  dog=d; guesses=[]; bonusResults=[]; stage="guess"; picked=null; gaveUp=false;
+  dog=d; guesses=[]; bonusResults=[]; stage="guess"; gaveUp=false; called=false; hunchMiss=null;
   const sv=SVGS[d.sil[0]]; $("dog").setAttribute("viewBox",sv.vb); $("dog").innerHTML=sv.body;
 }
 function restoreView(){
   $("stage").classList.remove("won"); $("revealTag")?.remove();
-  $("hintSlot").innerHTML=""; $("guess").value=""; $("go").disabled=true; $("bonus").hidden=true; $("bonus").innerHTML="";
+  $("hintSlot").innerHTML=""; guessPicker.clear(); $("bonus").hidden=true; $("bonus").innerHTML="";
   done = gaveUp || guesses.some(g=>g===dog) || guesses.length>=MAX;
   renderRows(); maybeHint();
   if(REVIEW){ $("review").hidden=false; const i=BREEDS.indexOf(dog); $("revCount").textContent=`${i+1} / ${BREEDS.length}`; }
@@ -287,7 +353,7 @@ function restoreView(){
 }
 
 // ---------- clues ----------
-function tiles(g){
+function tiles(g,dog){
   const t=[];
   const dh=dog.h-g.h;
   if(Math.abs(dh)<=3) t.push(["yes","Height",`≈ ${g.h} cm`]);
@@ -298,17 +364,23 @@ function tiles(g){
   else { const km=distKm(g.origin,dog.origin); t.push([km<1000?"near":"no","Origin",`${arrow(g.origin,dog.origin)} ${Math.round(km).toLocaleString()} km`]); }
   return t;
 }
+// How many breeds would have produced exactly the clues on screen? Never says which.
+const clueKey = (g,d) => tiles(g,d).map(t=>t.join("|")).join("/");
+function breedsLeft(){ const keys=guesses.map(g=>clueKey(g,dog)); return BREEDS.filter(b=>!guesses.includes(b) && b!==hunchMiss && guesses.every((g,i)=>clueKey(g,b)===keys[i])).length; }
+const fitText = n => n===1 ? "Only 1 breed fits your clues." : `${n} breeds fit your clues.`;
 function renderRows(){
+  $("hunchSlot").innerHTML = hunchMiss && !done && !guesses.length ? `<div class="hint"><b>YOUR HUNCH</b>You said ${hunchMiss.name}. Not this time, but you still have all ${MAX} guesses.</div>` : "";
   const rows=$("rows"); rows.innerHTML="";
   guesses.forEach(g=>{
     const r=document.createElement("div");
     if(g===dog){ r.className="grow win"; r.innerHTML=`<div class="gname">${PAW} ${g.name}</div>`; }
     else {
       r.className="grow";
-      r.innerHTML=`<div class="gname">${g.name}<small>${g.origin}</small></div><div class="tiles">${tiles(g).map(([c,k,v])=>`<div class="tile ${c}"><span class="k">${k}</span><b>${v}</b></div>`).join("")}</div>`;
+      r.innerHTML=`<div class="gname">${g.name}<small>${g.origin}</small></div><div class="tiles">${tiles(g,dog).map(([c,k,v])=>`<div class="tile ${c}"><span class="k">${k}</span><b>${v}</b></div>`).join("")}</div>`;
     }
     rows.append(r);
   });
+  if(!done && guesses.length){ const f=document.createElement("p"); f.className="fit"; f.id="fit"; f.innerHTML=`<b>Try again!</b> ${fitText(breedsLeft())}`; rows.append(f); }
   if(!done) for(let i=guesses.length;i<MAX;i++){ const r=document.createElement("div"); r.className="grow empty"; rows.append(r); }
   const left=MAX-guesses.length;
   $("left").textContent = done ? "" : `${left} guess${left===1?"":"es"} left.`;
@@ -320,34 +392,43 @@ function maybeHint(){
 
 // ---------- autocomplete ----------
 function matches(q){ return q ? BREEDS.filter(b=>[b.name,...b.aliases].some(n=>norm(n).includes(q))) : []; }
-function renderList(){
-  const q=norm($("guess").value), list=$("list"), used=new Set(guesses.map(g=>g.name));
-  const m=matches(q); list.innerHTML=""; activeIdx=-1;
-  m.slice(0,40).forEach(b=>{
-    const li=document.createElement("li"); li.setAttribute("role","option"); li.dataset.name=b.name;
-    const al=b.aliases.find(a=>norm(a).includes(q) && !norm(b.name).includes(q));
-    li.innerHTML=b.name+(al?` <small>(${al})</small>`:"");
-    if(used.has(b.name)) li.className="used";
-    li.onmousedown=e=>{e.preventDefault(); choose(b);}; list.append(li);
+// Type-ahead breed box. used() = breeds to strike out; onPick(breed) = the button or Enter.
+function breedPicker(input,list,btn,used,onPick){
+  let picked=null, active=-1;
+  const open=()=>[...list.querySelectorAll("li:not(.used)")];
+  const hide=()=>{ list.hidden=true; input.setAttribute("aria-expanded","false"); };
+  const choose=b=>{ input.value=b.name; picked=b; hide(); btn.disabled=false; input.focus(); };
+  const go=()=>{ if(picked){ const b=picked; clear(); onPick(b); } };
+  function clear(){ input.value=""; list.innerHTML=""; picked=null; active=-1; btn.disabled=true; hide(); }
+  function render(){
+    const q=norm(input.value), out=used(), m=matches(q); list.innerHTML=""; active=-1;
+    m.slice(0,40).forEach(b=>{
+      const li=document.createElement("li"); li.setAttribute("role","option"); li.dataset.name=b.name;
+      const al=b.aliases.find(a=>norm(a).includes(q) && !norm(b.name).includes(q));
+      li.innerHTML=b.name+(al?` <small>(${al})</small>`:"");
+      if(out.includes(b)) li.className="used";
+      li.onmousedown=e=>{e.preventDefault(); choose(b);}; list.append(li);
+    });
+    list.hidden=!m.length; input.setAttribute("aria-expanded",String(!list.hidden));
+    const exact=BREEDS.find(b=>[b.name,...b.aliases].some(n=>norm(n)===q));
+    picked = exact && !out.includes(exact) ? exact : null; btn.disabled=!picked;
+  }
+  function move(d){ const items=open(); if(!items.length) return;
+    active=(active+d+items.length)%items.length; items.forEach((li,i)=>li.setAttribute("aria-selected",String(i===active))); items[active].scrollIntoView({block:"nearest"}); }
+  input.addEventListener("input",render);
+  input.addEventListener("keydown",e=>{
+    const items=open();
+    if(e.key==="ArrowDown"){e.preventDefault();move(1)} else if(e.key==="ArrowUp"){e.preventDefault();move(-1)}
+    else if(e.key==="Enter"){ e.preventDefault();
+      if(!list.hidden && active>=0) choose(BYNAME[items[active].dataset.name]);
+      else if(picked) go(); else if(items.length===1) choose(BYNAME[items[0].dataset.name]); }
+    else if(e.key==="Escape") hide();
   });
-  list.hidden=!m.length; $("guess").setAttribute("aria-expanded",String(!list.hidden));
-  const exact=BREEDS.find(b=>[b.name,...b.aliases].some(n=>norm(n)===q));
-  picked = exact && !used.has(exact.name) ? exact : null; $("go").disabled=!picked;
+  input.addEventListener("blur",()=>setTimeout(hide,120));
+  btn.onclick=go;
+  return {clear};
 }
-function choose(b){ $("guess").value=b.name; picked=b; $("list").hidden=true; $("go").disabled=false; $("guess").focus(); }
-function moveActive(d){ const items=[...$("list").querySelectorAll("li:not(.used)")]; if(!items.length) return;
-  activeIdx=(activeIdx+d+items.length)%items.length; items.forEach((li,i)=>li.setAttribute("aria-selected",i===activeIdx?"true":"false")); items[activeIdx].scrollIntoView({block:"nearest"}); }
-$("guess").addEventListener("input",renderList);
-$("guess").addEventListener("keydown",e=>{
-  const items=[...$("list").querySelectorAll("li:not(.used)")];
-  if(e.key==="ArrowDown"){e.preventDefault();moveActive(1)} else if(e.key==="ArrowUp"){e.preventDefault();moveActive(-1)}
-  else if(e.key==="Enter"){ e.preventDefault();
-    if(!$("list").hidden && activeIdx>=0) choose(BYNAME[items[activeIdx].dataset.name]);
-    else if(picked) submit(); else if(items.length===1) choose(BYNAME[items[0].dataset.name]); }
-  else if(e.key==="Escape") $("list").hidden=true;
-});
-$("guess").addEventListener("blur",()=>setTimeout(()=>$("list").hidden=true,120));
-$("go").onclick=submit;
+const guessPicker = breedPicker($("guess"),$("list"),$("go"),()=>hunchMiss?[...guesses,hunchMiss]:guesses,submit);
 let armTimer=null;
 $("giveUp").onclick=()=>{
   const b=$("giveUp");
@@ -361,13 +442,12 @@ $("giveUp").onclick=()=>{
   stage="bonus-start"; saveDaily(); showReveal(); showStartBonus();
 };
 
-function submit(){
-  if(!picked || done) return;
-  guesses.push(picked); const won=picked===dog;
-  $("guess").value=""; picked=null; $("go").disabled=true; $("list").hidden=true;
+function submit(b){
+  if(done) return;
+  guesses.push(b); const won=b===dog;
   done = won || guesses.length>=MAX;
   renderRows(); maybeHint();
-  $("live").textContent = won ? `Correct: ${dog.name}.` : `${guesses.at(-1).name} is not it.`;
+  $("live").textContent = won ? `Correct: ${dog.name}.` : `${guesses.at(-1).name} is not it.${done?"":" Try again! "+fitText(breedsLeft())}`;
   if(done){ if(mode==="daily") recordResult(won); stage="bonus-start"; saveDaily(); showReveal(); showStartBonus(); }
   else saveDaily();
 }
@@ -379,13 +459,14 @@ function showReveal(){
   if(!$("revealTag")){ const t=document.createElement("div"); t.className="reveal"; t.id="revealTag"; const won2=guesses.includes(dog); t.innerHTML=(won2?PAW+" ":"")+dog.name; if(won2) t.classList.add("win"); $("stage").after(t); let fs=1.15; while(t.scrollWidth>t.clientWidth && fs>0.8){ fs-=0.05; t.style.fontSize=fs+"rem"; } }
   $("guessArea").hidden=true; $("hintSlot").innerHTML="";
 }
-function profile(){ return `<div class="facts">
+const wikiUrl = d => `https://en.wikipedia.org/wiki/${encodeURIComponent(d.wiki.replace(/ /g,"_"))}`;
+function profile(dog){ return `<div class="facts">
   <div><span>Origin</span><b>${dog.origin}</b></div><div><span>Height</span><b>~${dog.h} cm (${Math.round(dog.h/2.54)} inches)</b></div>
   <div><span>Coat</span><b>${dog.coat}</b></div><div><span>Original job</span><b>${dog.job}</b></div>
   ${dog.akc?"":`<div style="grid-column:1/-1"><span>Note</span><b>Not a fully AKC-recognized breed</b></div>`}</div>`; }
 function showStartBonus(){
   const won=guesses.includes(dog), b=$("bonus"); b.hidden=false;
-  b.innerHTML=`<div class="card"><h2 class="${won?(guesses.length<=2?'sc-good':guesses.length<=4?'sc-ok':'sc-bad'):''}">${won?`Got it in ${guesses.length}!`:gaveUp?`You gave up. It was the ${dog.name}.`:`It was the ${dog.name}.`}</h2>${profile()}
+  b.innerHTML=`<div class="card"><h2 class="${won?(guesses.length<=2?'sc-good':guesses.length<=4?'sc-ok':'sc-bad'):''}">${called?"You called it! Your hunch was right.":won?`Got it in ${guesses.length}!`:gaveUp?`You gave up. It was the ${dog.name}.`:`It was the ${dog.name}.`}</h2>${profile(dog)}
     <button class="btn bright" id="startBonus">Play next round →</button></div>`;
   $("startBonus").onclick=()=>askQuestion(bonusResults.length);
 }
@@ -409,7 +490,7 @@ function askQuestion(i){
 function shareText(){
   const won=guesses.includes(dog);
   const head = mode==="daily" ? `Woofle #${puzzle.num}` : "Woofle (practice)";
-  return `${head} ${won?guesses.length:"X"}/${MAX} 🐶\n${guesses.map(g=>g===dog?"🐾":"⬜").join("")}\nTrivia ${bonusResults.filter(Boolean).length}/3 ${bonusResults.map(r=>r?"🐾":"⬜").join("")}\n${SITE}`;
+  return `${head} ${won?guesses.length:"X"}/${MAX} 🐶\n${called?"🐾 Called it the day before!":guesses.map(g=>g===dog?"🐾":"⬜").join("")}\nTrivia ${bonusResults.filter(Boolean).length}/3 ${bonusResults.map(r=>r?"🐾":"⬜").join("")}\n${SITE}`;
 }
 function countdown(){ const n=new Date(), m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1); const s=Math.floor((m-n)/1000);
   return `${String(Math.floor(s/3600)).padStart(2,"0")}:${String(Math.floor(s%3600/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`; }
@@ -421,37 +502,191 @@ function showScore(){
       <div><span>Breed guessed</span><b class="score">${won?`${guesses.length} of ${MAX}`:"Missed"}</b><div class="grid">${guesses.map(g=>mark(g===dog)).join("")}</div></div>
       <div><span>Trivia correct</span><b class="score">${right} of 3</b><div class="grid">${bonusResults.map(r=>mark(r)).join("")}</div></div>
     </div>
-    ${profile()}
+    ${mode==="daily"?packLine():""}
+    ${profile(dog)}
     <div class="actions">
       <button class="btn" id="shareBtn">Share</button>
-      <a class="btn alt" id="learnMore" href="https://en.wikipedia.org/wiki/${encodeURIComponent(dog.wiki.replace(/ /g,"_"))}" target="_blank" rel="noopener">Learn more</a>
+      <a class="btn alt" id="learnMore" href="${wikiUrl(dog)}" target="_blank" rel="noopener">Learn more</a>
       ${mode==="daily"?"":`<button class="btn alt" id="nextDog">Next dog</button>`}
     </div>
     <p class="small" id="shareMsg"></p>
-    ${mode==="daily"?`<p class="small">Next Daily dog in <b id="cd">${countdown()}</b></p>`:""}</div>`;
+    </div><div id="peekSlot"></div><div id="tipSlot"></div>`;
+  if(mode==="daily"){ $("packLine").onclick=openPack; showPeek(); showTip(); }
   $("shareBtn").onclick=async()=>{ const t=shareText();
     try{ if(navigator.share){ await navigator.share({text:t}); return; } await navigator.clipboard.writeText(t); $("shareMsg").textContent="Copied to clipboard."; }
     catch(e){ $("shareMsg").textContent=t; } };
-  if(mode==="daily"){ clearInterval(cdTimer); cdTimer=setInterval(()=>{ const el=$("cd"); if(el) el.textContent=countdown(); else clearInterval(cdTimer); },1000); }
-  else $("nextDog").onclick=nextPractice;
+  if(mode!=="daily") $("nextDog").onclick=nextPractice;
 }
 
 // ---------- stats ----------
-function recordResult(won){
-  const s=store.get("stats",{played:0,wins:0,cur:0,max:0,dist:[0,0,0,0,0,0],last:null,trivia:0,triviaQs:0});
-  const key=puzzle.key; if(s.lastPlayed===key) return;
+const newStats = () => ({played:0,wins:0,cur:0,max:0,dist:[0,0,0,0,0,0],last:null,trivia:0,triviaQs:0});
+const dayBefore = key => { const [y,m,d]=key.split("-").map(Number); return ymd(new Date(y,m-1,d-1)); };
+function applyResult(s,key,won,n){
+  if(s.lastPlayed===key) return;
   s.played++; s.lastPlayed=key;
-  const y=new Date(); y.setDate(y.getDate()-1);
-  if(won){ s.wins++; s.dist[guesses.length-1]++; s.cur = (s.last===ymd(y)) ? s.cur+1 : 1; s.max=Math.max(s.max,s.cur); s.last=key; }
+  if(won){ s.wins++; s.dist[n-1]++; s.cur = (s.last===dayBefore(key)) ? s.cur+1 : 1; s.max=Math.max(s.max,s.cur); s.last=key; }
   else { s.cur=0; }
-  store.set("stats",s);
 }
+function recordResult(won){ const s=store.get("stats",newStats()); applyResult(s,puzzle.key,won,guesses.length); store.set("stats",s); }
 function showStats(){
   const s=store.get("stats",{played:0,wins:0,cur:0,max:0,dist:[0,0,0,0,0,0]});
   $("statNums").innerHTML=[["Played",s.played],["Win %",s.played?Math.round(100*s.wins/s.played):0],["Streak",s.cur],["Best",s.max]].map(([k,v])=>`<div><b>${v}</b><span class="small">${k}</span></div>`).join("");
   const mx=Math.max(1,...s.dist); const today=(mode==="daily"&&guesses.includes(dog))?guesses.length:0;
   $("dist").innerHTML=s.dist.map((n,i)=>`<div class="bar">${i+1}<i class="${today===i+1?"cur":""}" style="width:${8+92*n/mx}%">${n}</i></div>`).join("");
   $("statsM").hidden=false;
+}
+
+// ---------- a peek at tomorrow's dog ----------
+// woofle:hunch = {key: the day it is for, guess: breed name}. startDaily() settles it that day.
+function getHunch(key){ const h=store.get("hunch",null); return h && h.key===key && Object.hasOwn(BYNAME,h.guess) ? BYNAME[h.guess] : null; }
+const dayIsOver = () => mode==="daily" && !!puzzle && puzzle.key!==ymd(new Date());
+// Crop around the tail tip, or a tail held over the back; if neither is clear, use the back feet.
+function peekBox(sv){
+  const s=document.createElementNS("http://www.w3.org/2000/svg","svg"); s.setAttribute("viewBox",sv.vb); s.innerHTML=sv.body;
+  s.style.cssText="position:absolute;left:0;top:0;width:200px;height:200px;visibility:hidden"; document.body.append(s);
+  const b=s.getBBox(), paths=[...s.querySelectorAll("path")], side=.42*Math.min(b.height,b.width*.9);
+  const ink=(x,y)=>paths.some(p=>p.isPointInFill(new DOMPoint(x,y)));
+  const top=u=>{ const x=b.x+b.width*u; for(let j=0;j<=60;j++){ const y=b.y+b.height*j/100; if(ink(x,y)) return y; } return Infinity; };
+  const clear=c=>{ let n=0; for(let i=0;i<12;i++) for(let j=0;j<12;j++) if(ink(c[0]+side*(i+.5)/12,c[1]+side*(j+.5)/12)) n++; return n/144<.6; };
+  let box=[b.x,b.y+b.height-side*.92], tip=null, peak=[0,Infinity];
+  for(let i=0;i<60&&!tip;i++){ const u=(i+.5)/160, y=top(u); if(y<Infinity) tip=[b.x+b.width*u-side*.15,y-side*.45]; }
+  for(let u=.02;u<.42;u+=.02){ const y=top(u); if(y<peak[1]) peak=[b.x+b.width*u,y]; }
+  const raised=[peak[0]-side*.55,peak[1]-side*.2];
+  if(tip && clear(tip)) box=tip;
+  else if(top(.5)-peak[1]>b.height*.05 && clear(raised)) box=raised;
+  s.remove(); return `${box[0]} ${box[1]} ${side} ${side}`;
+}
+function showPeek(){
+  const slot=$("peekSlot"); clearInterval(cdTimer); if(!slot) return;
+  if(dayIsOver()){
+    slot.innerHTML=`<div class="card"><h2>A new dog is here</h2><button class="btn bright" id="playToday">Play today's dog →</button></div>`;
+    $("playToday").onclick=()=>{ goToToday(); ($("startBonus")||$("stage")).focus({preventScroll:true}); }; return;
+  }
+  const t=tomorrowPuzzle(), h=getHunch(t.key), sv=SVGS[t.dog.sil[0]];
+  slot.innerHTML=`<div class="card"><h2 id="peekTitle" tabindex="-1">${h?"Your hunch is locked in":"Who's tomorrow's dog?"}</h2>
+    <div class="peekrow"><div class="peekpic"><svg viewBox="${peekBox(sv)}" role="img" aria-label="A small part of tomorrow's dog">${sv.body}</svg></div>
+    <p>${h?`You said <b>${h.name}</b>. Come back tomorrow to see if you're right.`:"Here's a peek. Lock in a hunch. If you're right, you've named the dog. If not, you still get all 6 guesses."}</p></div>
+    ${h?"":`<div class="guessbox"><label class="sr" for="hunch">Your hunch for tomorrow</label>
+      <input id="hunch" autocomplete="off" placeholder="Type a breed…" role="combobox" aria-expanded="false" aria-controls="hunchList" aria-autocomplete="list">
+      <button class="btn" id="lockIn" disabled>Lock in</button><ul class="list" id="hunchList" role="listbox" hidden></ul></div>`}
+    <p class="small" id="peekMsg" role="status"></p>
+    <p class="small" style="margin-bottom:0">Daily #${t.num} arrives in <b id="cd">${countdown()}</b></p></div>`;
+  if(!h) breedPicker($("hunch"),$("hunchList"),$("lockIn"),()=>[dog],b=>{
+    if(dayIsOver() || getHunch(t.key)) return showPeek();   // midnight passed, or already locked in from another tab
+    store.set("hunch",{key:t.key,guess:b.name});
+    if(getHunch(t.key)!==b){ $("peekMsg").textContent="This browser isn't saving your games, so it can't remember a hunch."; return; }
+    showPeek(); $("peekTitle").focus({preventScroll:true});
+  });
+  cdTimer=setInterval(()=>{ const el=$("cd"); if(!el) clearInterval(cdTimer); else if(dayIsOver()) showPeek(); else el.textContent=countdown(); },1000);
+}
+function goToToday(){ startDaily(); scrollTo(0,0); }
+// Phones often keep the page open overnight: show the new dog when the player comes back, unless they're mid-round.
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden && dayIsOver() && (stage==="done" || (!done && !guesses.length))) goToToday(); });
+
+// ---------- my pack ----------
+// woofle:pack = {breed name: 1 named + 2 all 3 trivia right + 4 called the day before}. Rebuilt from the saved
+// woofle:day:* records on every load, so days played before the pack existed count too.
+const ORDER = DATA.order, DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+document.querySelectorAll(".packTotal").forEach(e=>e.textContent=ORDER.length);
+function savedDays(){
+  const out=[];
+  try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(!k.startsWith("woofle:day:")) continue;
+    const key=k.slice(11), r=store.get("day:"+key,null);
+    if(DAY_RE.test(key) && key>=LAUNCH && r && Array.isArray(r.guesses) && Object.hasOwn(BYNAME,r.dog)) out.push({key,...r,won:r.guesses.includes(r.dog)}); } }catch(e){}
+  return out.sort((a,b)=>a.key<b.key?-1:1);
+}
+const allRight = r => Array.isArray(r.bonus) && r.bonus.filter(Boolean).length===3;
+function getPack(){ const p=store.get("pack",{}); return p && typeof p==="object" && !Array.isArray(p) ? p : {}; }
+function syncPack(){
+  const p=getPack();
+  savedDays().forEach(r=>{ if(r.won) p[r.dog] |= 1 | (allRight(r)?2:0) | (r.called?4:0); });
+  store.set("pack",p); const n=packSize(p);
+  $("packBadge").textContent=n; $("packBadge").hidden=!n; $("packBtn").setAttribute("aria-label",`My Pack, ${n} of ${ORDER.length} dogs`);
+}
+const packSize = p => ORDER.filter(n=>p[n]).length;
+function packLine(){
+  const p=getPack(), won=guesses.includes(dog), lime=won && !!(p[dog.name]&2), n=packSize(p);
+  const again = savedDays().some(r=>r.won && r.dog===dog.name && r.key<puzzle.key);
+  const msg = won && !p[dog.name] ? "This browser isn't saving your games, so your pack can't grow here." : won && !again ? `${dog.name} joined your pack.` : p[dog.name] ? `${dog.name} is already in your pack.` : `${dog.name} got away.`;
+  return `<button class="packline ${lime?"lime":p[dog.name]?"":"stray"}" id="packLine">${PAW}<div><b>${msg}</b><span>${n} of ${ORDER.length} dogs. See your pack →</span></div></button>`;
+}
+const MOON = `<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 15.5A9.5 9.5 0 0 1 8.5 3.5a9.5 9.5 0 1 0 12 12Z"/></svg>`;
+const silhouette = d => { const sv=SVGS[d.sil[0]]; return `<svg class="sil" viewBox="${sv.vb}" aria-hidden="true">${sv.body}</svg>`; };
+function renderPack(){
+  const p=getPack(), t=todayPuzzle().num-1, n=packSize(p), len=ORDER.length, now=store.get("day:"+todayPuzzle().key,null);
+  // Finished here, or on the device a pack code came from. Until then its spot stays blank, even if it joined on an earlier lap.
+  const todayOver = store.get("stats",newStats()).lastPlayed===todayPuzzle().key || (!!now && now.dog===ORDER[t%len] && (now.gaveUp || now.guesses.includes(now.dog) || now.guesses.length>=MAX));
+  $("packCount").innerHTML = n===len ? `<b>All ${len} dogs. Your pack is complete!</b>` : `<b>${n} of ${len} dogs</b>`;
+  $("moonKey").hidden=!ORDER.some(n=>p[n]&4);
+  $("packGrid").innerHTML=ORDER.map((name,i)=>{
+    const no=i+1;
+    if(i===t%len && !todayOver) return `<li><div class="spot today"><span class="sr">Today's dog, </span>${no}</div></li>`;
+    if(p[name] && i===(t+1)%len) return `<li><div class="spot soon"><span class="sr">Tomorrow's dog, </span>${no}</div></li>`; // on later laps, don't spoil the peek
+    if(p[name]){ const lime=p[name]&2, moon=p[name]&4;
+      return `<li><button class="spot dogin ${lime?"lime":""}" data-dog="${i}" aria-label="${no}, ${name}${lime?", all trivia right":""}${moon?", called the day before":""}">${silhouette(BYNAME[name])}${lime?PAW:""}${moon?MOON:""}</button></li>`; }
+    if(i<=t) return `<li><div class="spot stray">${PAW}${no}<span class="sr">, stray</span></div></li>`;
+    return `<li><div class="spot soon">${no}<span class="sr">, not out yet</span></div></li>`; }).join("");
+  $("packGrid").querySelectorAll("[data-dog]").forEach(b=>b.onclick=()=>showPackDog(+b.dataset.dog));
+}
+function openPack(){ syncPack(); renderPack(); $("packDog").hidden=true; $("packList").hidden=false; $("packMsg").textContent=""; $("packM").hidden=false; $("packTitle").focus(); }
+function showPackDog(i){
+  const d=BYNAME[ORDER[i]], day=savedDays().filter(r=>r.dog===d.name && r.won).pop(), sheet=$("packM").firstElementChild, y=sheet.scrollTop;
+  $("packDog").innerHTML=`<button class="chip" id="packBack">← My Pack</button>${silhouette(d)}<h2>${d.name}</h2>
+    <p class="small" style="margin:0">Daily #${i+1}${day?` · ${day.called?"Called the day before":`Named in ${day.guesses.length}`} · Trivia ${(day.bonus||[]).filter(Boolean).length} of 3`:""}</p>${profile(d)}
+    <div class="actions"><a class="btn alt" href="${wikiUrl(d)}" target="_blank" rel="noopener">Learn more</a></div>`;
+  $("packList").hidden=true; $("packDog").hidden=false; sheet.scrollTop=0; $("packBack").focus({preventScroll:true});
+  $("packBack").onclick=()=>{ $("packDog").hidden=true; $("packList").hidden=false; sheet.scrollTop=y; $("packGrid").querySelector(`[data-dog="${i}"]`)?.focus({preventScroll:true}); };
+}
+
+// Pack code: "WOOFLE1." + base64 of {p: one digit per dog in daily order, s: stats, h: [day, breed number] hunch}.
+function packCode(){ const p=getPack(), h=store.get("hunch",null); return "WOOFLE1."+btoa(JSON.stringify({p:ORDER.map(n=>p[n]||0).join(""), s:store.get("stats",null), h:h?[h.key,ORDER.indexOf(h.guess)]:null})); }
+function readPackCode(text){
+  const m=text.replace(/\s+/g,"").match(/^WOOFLE1\.([A-Za-z0-9+/=]+)$/); if(!m) return null;
+  try{ const c=JSON.parse(atob(m[1])); if(typeof c.p!=="string" || !/^[0-7]*$/.test(c.p) || c.p.length>ORDER.length) return null;
+    return {p:c.p, s:cleanStats(c.s), h:Array.isArray(c.h) && DAY_RE.test(c.h[0]) && Number.isInteger(c.h[1]) && ORDER[c.h[1]] ? {key:String(c.h[0]),guess:ORDER[c.h[1]]} : null}; }catch(e){ return null; }
+}
+function cleanStats(s){
+  const num=v=>Number.isInteger(v)&&v>=0&&v<1e5, day=v=>typeof v==="string"&&DAY_RE.test(v)?v:null;
+  if(!s || ![s.played,s.wins,s.cur,s.max].every(num) || !Array.isArray(s.dist) || s.dist.length!==MAX || !s.dist.every(num)) return null;
+  return {...newStats(),played:s.played,wins:s.wins,cur:s.cur,max:s.max,dist:s.dist.slice(),last:day(s.last),lastPlayed:day(s.lastPlayed)};
+}
+function addPack(c){
+  const p=getPack(); [...c.p].forEach((v,i)=>{ if(+v) p[ORDER[i]] |= 1|+v; }); store.set("pack",p);
+  // Keep whichever stats cover more days, then add any later days finished on this device.
+  const mine=store.get("stats",newStats());
+  if(c.s && c.s.played>mine.played){
+    savedDays().filter(r=>r.key>(c.s.lastPlayed||"") && (r.won||r.gaveUp||r.guesses.length>=MAX)).forEach(r=>applyResult(c.s,r.key,r.won,r.guesses.length));
+    store.set("stats",c.s);
+  }
+  // A hunch still waiting for its day comes too, unless this device already has one.
+  const today=todayPuzzle().key, next=tomorrowPuzzle().key;
+  if(c.h && [today,next].includes(c.h.key) && c.h.key!==store.get("stats",newStats()).lastPlayed && !getHunch(c.h.key) && !getHunch(next)) store.set("hunch",c.h);
+}
+async function copyPack(btn,msg){
+  const code=packCode();
+  try{ await navigator.clipboard.writeText(code); msg.textContent="Copied. Paste it into My Pack in the new place."; }
+  catch(e){ const t=$("packCode"); if(btn===$("packCopy")){ t.value=code; t.select(); msg.textContent="Couldn't copy it for you. Copy the code in the box above."; } else msg.textContent="Couldn't copy it. Open My Pack and use “Move your pack.”"; }
+}
+$("packBtn").onclick=openPack;
+$("packCopy").onclick=()=>copyPack($("packCopy"),$("packMsg"));
+$("packAdd").onclick=()=>{
+  const c=readPackCode($("packCode").value);
+  if(!c){ $("packMsg").textContent="That code doesn't look right. Copy the whole code and try again."; return; }
+  const before=packSize(getPack()); addPack(c); syncPack(); renderPack(); $("packCode").value="";
+  const added=packSize(getPack())-before; $("packMsg").textContent=added?`Done. ${added} ${added===1?"dog":"dogs"} joined this pack.`:"Done. Those dogs were already here.";
+  if(mode==="daily"){ if(stage==="done") showScore(); else if(!done && !guesses.length) startDaily(); }
+};
+
+// Suggest the home screen after a finished Daily: browsers can clear a site's saved data.
+function showTip(){
+  const slot=$("tipSlot"); if(!slot) return; slot.innerHTML="";
+  if(mode!=="daily" || stage!=="done" || standalone || store.get("tipOff",false) || !(IOS || installEvt)) return;
+  slot.innerHTML=`<div class="tip"><b>Keep your pack safe</b><p class="small">${IOS
+    ? "Safari can clear saved games you haven't opened for a while. The home screen version keeps its own pack: copy your code, tap Share, then “Add to Home Screen,” and paste the code into My Pack there."
+    : "Add Woofle to your home screen so your pack is one tap away."}</p>
+    <div class="actions"><button class="btn" id="tipGo">${IOS?"Copy my pack code":"Install"}</button><button class="btn alt" id="tipNo">Not now</button></div><p class="small" id="tipMsg" role="status"></p></div>`;
+  $("tipGo").onclick=()=>IOS ? copyPack($("tipGo"),$("tipMsg")) : install();
+  $("tipNo").onclick=()=>{ store.set("tipOff",true); slot.innerHTML=""; };
 }
 
 // ---------- modals & settings ----------
@@ -470,17 +705,17 @@ if(REVIEW){
   $("prev").onclick=()=>step(-1); $("next").onclick=()=>step(1);
 }
 if(!store.get("seenHelp",false)){ $("helpM").hidden=false; store.set("seenHelp",true); }
+syncPack();
 setMode("daily");
 
 // ---------- PWA: offline support + install ----------
 if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
-let installEvt=null;
-window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); installEvt=e; $("installRow").hidden=false; });
-$("installBtn").onclick=async()=>{ if(!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt=null; $("installRow").hidden=true; };
-const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-if(/iPhone|iPad|iPod/.test(navigator.userAgent) && !standalone) $("iosRow").hidden=false;
+window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); installEvt=e; $("installRow").hidden=false; showTip(); });
+async function install(){ if(!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt=null; $("installRow").hidden=true; showTip(); }
+$("installBtn").onclick=install;
+if(IOS && !standalone) $("iosRow").hidden=false;
 </script>
 </body>
 </html>
